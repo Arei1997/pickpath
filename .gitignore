@@ -2,6 +2,7 @@ out/
 build/
 .gradle/
 *.jar
+!gradle/wrapper/gradle-wrapper.jar
 *.class
 .metals/
 .vscode/

@@ -50,11 +50,11 @@ public void run() {
 
 | Kind | Calls |
 | --- | --- |
-| Actions (cost ticks and battery) | `move(Direction)`, `pick(Item)`, `drop()`, `pack()`, `charge()`, `waitTicks(n)` |
+| Actions (cost ticks; move, pick and pack also cost battery) | `move(Direction)`, `pick(Item)`, `drop()`, `pack()`, `charge()`, `waitTicks(n)` |
 | Queries (free) | `getX()`, `getY()`, `battery()`, `carrying()`, `orders()`, `shelfAt(x, y)`, `tileAt(x, y)`, `ticks()`, `getId()` |
-| Helpers unlocked by challenges | `goTo(x, y)` (pathfinding, which beginners write first in a challenge and then get as a built-in) |
+| Helpers | `shelfFor(item)`, `packingStation()`, `charger()`, `position()`, `capacity()`, `maxBattery()` |
 
-Rules: queries never advance time, so a loop that only asks questions cannot stall the world. Every action has a published tick cost and battery cost.
+Rules: every action costs one tick, even when it fails. Queries are free. Robots can drive under shelves and pick from the shelf they are standing on. A robot whose battery is empty is towed to the nearest charger, which costs 50 ticks.
 
 ## Simulation
 
@@ -102,7 +102,7 @@ Dependency rule: `sim` depends only on `api`, and `ui` and `render` depend on `s
 
 ## Milestones
 
-- **v0.1, vertical slice**: Garage tier, order picking, battery and charger, isometric renderer, in-game editor, 3–5 tutorial challenges, Gradle build, simulation tests, CI.
+- **v0.1, vertical slice** *(done)*: Garage tier, order picking, battery and charger, isometric renderer, in-game editor, 5 tutorial challenges, Gradle build, simulation tests, CI.
 - **v0.2**: Shop and upgrades, Depot tier, deadlines, watched-file editing in your own IDE, sound.
 - **v0.3**: Hub tier, parcel sorting, second robot with the deterministic scheduler.
 - **v0.4**: Remaining tiers, more challenges, saved best scores per challenge.
